@@ -1,0 +1,74 @@
+{
+  key: 9000,
+  name: '趣智校园-广告反馈菜单',
+  desc: '点广告角标 → 不感兴趣 → 与我无关',
+  activityIds: [
+    'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+    'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
+  ],
+  rules: [
+    {
+      key: 0,
+      name: '点洗澡页广告角标',
+      action: 'clickCenter',
+      matches: [
+        'TextView[text="广告"][left<50][visibleToUser=true]',
+      ],
+      excludeMatches: [
+        '([text="不感兴趣"][visibleToUser=true]) || ([text="与我无关"][visibleToUser=true])',
+      ],
+      actionCd: 1500,
+      actionDelay: 300,
+    },
+    {
+      key: 4,
+      name: '点弹窗广告角标',
+      action: 'clickCenter',
+      matches: [
+        'TextView[text="广告"][left>60][top<1000][visibleToUser=true]',
+      ],
+      excludeMatches: [
+        '([text="不感兴趣"][visibleToUser=true]) || ([text="与我无关"][visibleToUser=true])',
+      ],
+      actionCd: 1500,
+      actionDelay: 50,
+    },
+    {
+      key: 5,
+      name: '点首页横幅广告角标',
+      action: 'clickCenter',
+      matches: [
+        'TextView[text="广告"][left>60][top>1000][visibleToUser=true]',
+      ],
+      excludeMatches: [
+        '([text="不感兴趣"][visibleToUser=true]) || ([text="与我无关"][visibleToUser=true]) || (TextView[text="广告"][left<50][visibleToUser=true]) || (TextView[text="广告"][left>60][top<1000][visibleToUser=true]) || (View[id="joyfun-interstitial-ad"] >n Image[top>1000][left>900][visibleToUser=true][width>50][width<120][height>50][height<120])',
+      ],
+      actionCd: 1500,
+      actionDelay: 1950,
+    },
+    {
+      key: 1,
+      name: '点击不感兴趣',
+      preKeys: [
+        0,
+        4,
+        5,
+      ],
+      action: 'clickCenter',
+      matches: [
+        '[text="不感兴趣"][visibleToUser=true]',
+      ],
+    },
+    {
+      key: 2,
+      name: '点击与我无关',
+      preKeys: [
+        1,
+      ],
+      action: 'clickCenter',
+      matches: [
+        '[text="与我无关"][visibleToUser=true]',
+      ],
+    },
+  ],
+}
