@@ -1,0 +1,25 @@
+{
+  key: 8999,
+  name: '趣智校园-残留小叉',
+  desc: '关闭残留小叉，优先于广告菜单执行',
+  activityIds: [
+    'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+    'com.tencent.mm.plugin.appbrand.ui.AppBrandUI00',
+  ],
+  rules: [
+    {
+      key: 0,
+      name: '关闭残留小叉',
+      action: 'clickCenter',
+      matches: [
+        'View[id="joyfun-interstitial-ad"] >n Image[top>1000][left>900][visibleToUser=true][width>50][width<120][height>50][height<120]',
+      ],
+      excludeMatches: [
+        '([text="不感兴趣"][visibleToUser=true]) || ([text="与我无关"][visibleToUser=true])',
+      ],
+      actionCd: 5000,
+      actionDelay: 550,
+      actionMaximum: 1,
+    },
+  ],
+}
